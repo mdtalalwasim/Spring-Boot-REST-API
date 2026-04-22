@@ -2,6 +2,8 @@ package com.wasim.rest.api.controller;
 
 import java.util.List;
 
+import com.wasim.rest.api.request.StudentRequest;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -25,9 +27,18 @@ public class StudentController {
 	private StudentService studentService;
 	
 	@PostMapping("/saveStudent")
-	public ResponseEntity<Student> createStudent(@RequestBody Student student) {
-		
-		return new ResponseEntity<Student>(studentService.createStudent(student), HttpStatus.CREATED);
+	public ResponseEntity<Student> createStudent(@Valid @RequestBody StudentRequest request) {
+
+		// Here Converting the Request to Entity.
+		Student student = new Student();
+		student.setName(request.getName());
+		student.setEmail(request.getEmail());
+
+		//called service
+		Student savedStudent = studentService.createStudent(student);
+
+		//returning the response
+		return new ResponseEntity<>(savedStudent, HttpStatus.CREATED);
 	}
 	
 	@GetMapping("/getAllStudent")
