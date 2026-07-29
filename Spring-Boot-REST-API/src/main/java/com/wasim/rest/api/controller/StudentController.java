@@ -1,7 +1,6 @@
 package com.wasim.rest.api.controller;
 
 import java.util.List;
-import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -24,7 +23,7 @@ public class StudentController {
 		return new ResponseEntity<Student>(studentService.createStudent(student), HttpStatus.CREATED);
 	}
 	
-	@GetMapping("/getAllStudent")
+	@GetMapping("/getAllStudents")
 	public ResponseEntity<List<Student>> getAllStudent(){
 		
 		return new ResponseEntity<List<Student>>(studentService.getAllStudent(), HttpStatus.OK);
@@ -41,7 +40,7 @@ public class StudentController {
 	}
 	
 	@DeleteMapping("/deleteStudent/{id}")
-	public ResponseEntity<HttpStatus> deleteStudent(@PathVariable("id") long id){
+	public ResponseEntity<HttpStatus> deleteStudent(@PathVariable long id){
 		studentService.deleteStudent(id);
 		return new ResponseEntity<HttpStatus>(HttpStatus.OK);
 	}
