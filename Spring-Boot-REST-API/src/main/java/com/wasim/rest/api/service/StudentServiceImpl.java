@@ -2,6 +2,7 @@ package com.wasim.rest.api.service;
 
 import java.util.List;
 
+import com.wasim.rest.api.exception.StudentNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -23,6 +24,14 @@ public class StudentServiceImpl implements StudentService{
 	public List<Student> getAllStudent() {
 		
 		return studentRepository.findAll();
+	}
+
+	@Override
+	public Student getStudentById(long id){
+		if(!studentRepository.existsById(id)){
+			throw new StudentNotFoundException(id);
+		}
+		return studentRepository.getStudentById(id);
 	}
 
 	@Override
