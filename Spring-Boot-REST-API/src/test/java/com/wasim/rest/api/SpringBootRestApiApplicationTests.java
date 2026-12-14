@@ -10,5 +10,4 @@ class SpringBootRestApiApplicationTests {
 	void contextLoads() {
 	}
 
-
 }
